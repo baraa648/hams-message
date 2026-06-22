@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hams • هُمس</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#050505;
+    font-family:'Cairo', sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* glow خلفية */
+.glow{
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:#ff2e88;
+    filter:blur(200px);
+    opacity:0.25;
+    border-radius:50%;
+    animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* container */
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+/* 💖 الاسم بجلو */
+.logo{
+    font-size:60px;
+    font-weight:bold;
+    animation: float 3s ease-in-out infinite;
+    text-shadow:0 0 10px #ff2e88, 0 0 25px #ff2e88, 0 0 40px #ff6aa9;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+.sub{
+    opacity:0.8;
+    margin-top:10px;
+    text-shadow:0 0 10px #ff2e88;
+}
+
+button{
+    margin-top:25px;
+    padding:14px 32px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(90deg,#ff2e88,#ff6aa9);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:16px;
+    box-shadow:0 0 20px #ff2e88;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* قلوب */
+.heart{
+    position:absolute;
+    color:#ff4d94;
+    animation: fall 6s linear infinite;
+}
+@keyframes fall{
+    from{transform:translateY(100vh);}
+    to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="container">
+    <div class="logo">Hams • هُمس</div>
+    <div class="sub">رسالة خاصة في انتظارك 💖</div>
+    <button onclick="go()">افتح الرسالة</button>
+</div>
+
+<!-- 🎶 موسيقى -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function go(){
+    document.body.style.opacity="0";
+    setTimeout(()=>location.href="message.html",600);
+}
+
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(10+20*Math.random())+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},200);
+</script>
+
+</body>
+</html>

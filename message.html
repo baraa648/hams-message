@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:#050505;
+    font-family:'Cairo', sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* glow قوي */
+.glow{
+    position:absolute;
+    width:900px;
+    height:900px;
+    background:#ff2e88;
+    filter:blur(240px);
+    opacity:0.3;
+    border-radius:50%;
+    animation:pulse 4s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* كارت سكرول */
+.card{
+    width:85%;
+    max-width:850px;
+    height:70vh;
+    overflow-y:auto;
+
+    padding:30px;
+    text-align:center;
+
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    backdrop-filter:blur(16px);
+
+    box-shadow:0 0 70px rgba(255,46,136,0.3);
+
+    font-size:24px;
+    line-height:2.5;
+}
+
+/* glow في كل سطر */
+.line{
+    display:block;
+    margin:10px 0;
+    text-shadow:0 0 10px #ff2e88, 0 0 20px #ff6aa9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="card" id="text"></div>
+
+<!-- 🎶 موسيقى -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔊 كليك -->
+<audio id="click">
+    <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lines = [
+"في وسط الزحام لقيت في ضحكتك أمان،",
+"وفي كلامك لقيت أجمل الألحان.",
+"مش لازم الدنيا كلها تعرف اللي جوايا،",
+"يكفيني إن وجودك بيخلّي أيامي أحلى معايا.",
+"",
+"ولو سألتيني إيه سر الفرحة في عيني،",
+"هقول: وجودك أجمل حاجة قابلتني.",
+"يا رب تفضلي دايمًا سعيدة ومبتسمة،",
+"وتكون أيامك كلها فرح وراحة ونعمة 💖"
+];
+
+let box=document.getElementById("text");
+let click=document.getElementById("click");
+
+let i=0;
+
+function type(text, el, cb){
+    let j=0;
+    function go(){
+        if(j<text.length){
+            el.innerHTML += text[j];
+
+            click.currentTime=0;
+            click.play();
+
+            j++;
+            setTimeout(go,25);
+        }else cb();
+    }
+    go();
+}
+
+function show(){
+    if(i>=lines.length) return;
+
+    let div=document.createElement("div");
+    div.className="line";
+    box.appendChild(div);
+
+    type(lines[i],div,()=>{
+        i++;
+        box.scrollTop=box.scrollHeight;
+        setTimeout(show,1800);
+    });
+}
+
+show();
+</script>
+
+</body>
+</html>
